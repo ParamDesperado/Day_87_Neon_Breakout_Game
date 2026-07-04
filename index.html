@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Breakout — by Param Sangani</title>
+    <meta name="description"
+        content="A modern neon Breakout game with high score leaderboard, difficulty modes, lives, and particle effects — by Param Sangani.">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="stat-box">
+                <div class="stat-label">Score</div>
+                <div id="score" class="stat-value">0</div>
+            </div>
+            <div class="stat-box lives-display">
+                <div class="stat-label">Lives</div>
+                <div id="lives-display" class="stat-value lives-icons">
+                    <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Level</div>
+                <div id="level" class="stat-value">1</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Best</div>
+                <div id="high-score" class="stat-value">0</div>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="560"></canvas>
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="overlay">
+            <h1 class="glow-text">NEON BREAKOUT</h1>
+            <p class="subtitle">Classic Arcade · Reimagined</p>
+            <div class="difficulty-selector">
+                <p class="diff-label">DIFFICULTY</p>
+                <div class="diff-buttons">
+                    <button class="diff-btn" id="diff-easy" data-diff="easy">EASY</button>
+                    <button class="diff-btn active" id="diff-normal" data-diff="normal">NORMAL</button>
+                    <button class="diff-btn" id="diff-hard" data-diff="hard">HARD</button>
+                </div>
+            </div>
+            <button id="start-btn" class="primary-btn">▶ START GAME</button>
+            <button id="view-scores-btn" class="secondary-btn">🏆 LEADERBOARD</button>
+            <p class="hint">← → Arrow keys or Mouse to move · P to pause</p>
+        </div>
+
+        <!-- NAME ENTRY (shown when game ends) -->
+        <div id="name-entry-screen" class="overlay hidden">
+            <h1 class="glow-text">GAME OVER</h1>
+            <p class="big-score" id="name-entry-score">0</p>
+            <p>Enter your name to save your score:</p>
+            <input type="text" id="player-name-input" maxlength="12" placeholder="Your Name" autocomplete="off"
+                spellcheck="false">
+            <button id="save-score-btn" class="primary-btn">SAVE SCORE</button>
+        </div>
+
+        <!-- GAME OVER SCREEN -->
+        <div id="game-over-screen" class="overlay hidden">
+            <h1 class="glow-text">GAME OVER</h1>
+            <p>Final Score: <span id="final-score" class="accent-text">0</span></p>
+            <p>Reached Level: <span id="final-level" class="accent-text">1</span></p>
+            <button id="restart-btn" class="primary-btn">▶ PLAY AGAIN</button>
+            <button id="go-scores-btn" class="secondary-btn">🏆 LEADERBOARD</button>
+        </div>
+
+        <!-- LEADERBOARD SCREEN -->
+        <div id="leaderboard-screen" class="overlay hidden leaderboard-overlay">
+            <h1 class="glow-text">🏆 LEADERBOARD</h1>
+            <div id="leaderboard-list" class="leaderboard-list"></div>
+            <button id="back-btn" class="secondary-btn">← BACK</button>
+        </div>
+
+        <!-- PAUSE OVERLAY -->
+        <div id="pause-screen" class="overlay hidden">
+            <h1 class="glow-text">PAUSED</h1>
+            <button id="resume-btn" class="primary-btn">▶ RESUME</button>
+        </div>
+
+        <div class="credits">
+            Original concept by Steve Wozniak · Built by <span class="author">Param Sangani</span>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
