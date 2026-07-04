@@ -2,7 +2,7 @@
 
 ![Neon Breakout Banner](https://img.shields.io/badge/Neon-Breakout-66fcf1?style=for-the-badge&logoColor=black)
 
-**Live Demo:** [Insert Website Link Here]
+**Live Demo:** [https://day-87-neon-breakout-game.vercel.app/]
 
 A modern, highly polished reimagining of the classic Breakout arcade game (originally conceptualized by Steve Wozniak and Steve Jobs). Built entirely with Vanilla HTML5 Canvas, CSS, and JavaScript with zero external dependencies.
 
